@@ -1,25 +1,41 @@
+import { lazy, Suspense } from "react";
+
 import Navbar from "../components/Navbar";
-import HeroSection from "../components/HeroSection";
-import FeaturedProducts from "../components/FeaturedProducts";
-import BMICalculator from "../components/BMICalculator";
-import StatsSection from "../components/StatsSection";
-import InstagramSection from "../components/InstagramSection";
 import Footer from "../components/Footer";
+
+// Lazy load heavy sections
+const HeroSection = lazy(() => import("../components/HeroSection"));
+const FeaturedProducts = lazy(() => import("../components/FeaturedProducts"));
+const BMICalculator = lazy(() => import("../components/BMICalculator"));
+const StatsSection = lazy(() => import("../components/StatsSection"));
+const InstagramSection = lazy(() => import("../components/InstagramSection"));
+
 const HomePage = () => {
   return (
-    <div>
+    <div className="bg-black text-white">
 
       <Navbar />
 
-      <HeroSection />
+      {/* LOADING WRAPPER */}
+      <Suspense
+        fallback={
+          <div className="text-center py-20 text-gray-400">
+            Loading...
+          </div>
+        }
+      >
 
-      <FeaturedProducts />
+        <HeroSection />
 
-      <BMICalculator />
+        <FeaturedProducts />
 
-      <StatsSection />
+        <BMICalculator />
 
-      <InstagramSection />
+        <StatsSection />
+
+        <InstagramSection />
+
+      </Suspense>
 
       <Footer />
 
